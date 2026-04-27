@@ -1,0 +1,38 @@
+[
+  {
+    "screenId": "85b4f9aeac8e43ac98933f31da5cd5c5",
+    "title": "Ayarlar Paneli",
+    "componentName": "AyarlarPaneli",
+    "file": "src/screens/AyarlarPaneli.tsx",
+    "buttons": 5,
+    "inputs": 0,
+    "links": 0
+  },
+  {
+    "screenId": "0621f69b434045e89f83bdfdb83dc126",
+    "title": "Boş Geçmiş",
+    "componentName": "BosGecmis",
+    "file": "src/screens/BosGecmis.tsx",
+    "buttons": 8,
+    "inputs": 0,
+    "links": 0
+  },
+  {
+    "screenId": "06f5868a40ce491688f0c2d4f29e107f",
+    "title": "Ana Sayfa",
+    "componentName": "AnaSayfa",
+    "file": "src/screens/AnaSayfa.tsx",
+    "buttons": 8,
+    "inputs": 0,
+    "links": 0
+  },
+  {
+    "screenId": "c4057add427c4c2f98d1f3dcf2fa27b4",
+    "title": "Onay Diyalogu",
+    "componentName": "OnayDiyalogu",
+    "file": "src/screens/OnayDiyalogu.tsx",
+    "buttons": 2,
+    "inputs": 0,
+    "links": 0
+  }
+]
