@@ -1,0 +1,292 @@
+[
+  {
+    "screenId": "85b4f9aeac8e43ac98933f31da5cd5c5",
+    "screenTitle": "Ayarlar Paneli",
+    "deviceType": "DESKTOP",
+    "elements": [
+      {
+        "type": "button",
+        "label": "Ayarları Kapat",
+        "line": 131
+      },
+      {
+        "type": "button",
+        "label": "Açık",
+        "line": 149
+      },
+      {
+        "type": "button",
+        "label": "Koyu",
+        "line": 154
+      },
+      {
+        "type": "button",
+        "label": "Normal Rahat okuma boşlukları",
+        "line": 165
+      },
+      {
+        "type": "button",
+        "label": "Kompakt Daha fazla veri, daha az boşluk",
+        "line": 178
+      }
+    ],
+    "navigation": [],
+    "buttons": [
+      {
+        "type": "button",
+        "label": "Ayarları Kapat",
+        "line": 131
+      },
+      {
+        "type": "button",
+        "label": "Açık",
+        "line": 149
+      },
+      {
+        "type": "button",
+        "label": "Koyu",
+        "line": 154
+      },
+      {
+        "type": "button",
+        "label": "Normal Rahat okuma boşlukları",
+        "line": 165
+      },
+      {
+        "type": "button",
+        "label": "Kompakt Daha fazla veri, daha az boşluk",
+        "line": 178
+      }
+    ],
+    "inputs": [],
+    "hardcodedData": [],
+    "totalInteractive": 5,
+    "requiresRouter": false,
+    "requiresDragDrop": false
+  },
+  {
+    "screenId": "0621f69b434045e89f83bdfdb83dc126",
+    "screenTitle": "Boş Geçmiş",
+    "deviceType": "DESKTOP",
+    "elements": [
+      {
+        "type": "button",
+        "label": "add",
+        "line": 91
+      },
+      {
+        "type": "button",
+        "label": "history",
+        "line": 94
+      },
+      {
+        "type": "button",
+        "label": "settings",
+        "line": 97
+      },
+      {
+        "type": "button",
+        "label": "Decrease",
+        "line": 113
+      },
+      {
+        "type": "button",
+        "label": "Increase",
+        "line": 117
+      },
+      {
+        "type": "button",
+        "label": "Yeni Kayıt Ekle",
+        "line": 131
+      },
+      {
+        "type": "button",
+        "label": "Archive",
+        "line": 141
+      },
+      {
+        "type": "button",
+        "label": "Chronicle",
+        "line": 145
+      }
+    ],
+    "navigation": [],
+    "buttons": [
+      {
+        "type": "button",
+        "label": "add",
+        "line": 91
+      },
+      {
+        "type": "button",
+        "label": "history",
+        "line": 94
+      },
+      {
+        "type": "button",
+        "label": "settings",
+        "line": 97
+      },
+      {
+        "type": "button",
+        "label": "Decrease",
+        "line": 113
+      },
+      {
+        "type": "button",
+        "label": "Increase",
+        "line": 117
+      },
+      {
+        "type": "button",
+        "label": "Yeni Kayıt Ekle",
+        "line": 131
+      },
+      {
+        "type": "button",
+        "label": "Archive",
+        "line": 141
+      },
+      {
+        "type": "button",
+        "label": "Chronicle",
+        "line": 145
+      }
+    ],
+    "inputs": [],
+    "hardcodedData": [],
+    "totalInteractive": 8,
+    "requiresRouter": false,
+    "requiresDragDrop": false
+  },
+  {
+    "screenId": "06f5868a40ce491688f0c2d4f29e107f",
+    "screenTitle": "Ana Sayfa",
+    "deviceType": "DESKTOP",
+    "elements": [
+      {
+        "type": "button",
+        "label": "add",
+        "line": 99
+      },
+      {
+        "type": "button",
+        "label": "delete",
+        "line": 102
+      },
+      {
+        "type": "button",
+        "label": "settings",
+        "line": 105
+      },
+      {
+        "type": "button",
+        "label": "-1",
+        "line": 120
+      },
+      {
+        "type": "button",
+        "label": "+1",
+        "line": 124
+      },
+      {
+        "type": "button",
+        "label": "Sıfırla",
+        "line": 129
+      },
+      {
+        "type": "button",
+        "label": "Archive",
+        "line": 177
+      },
+      {
+        "type": "button",
+        "label": "Chronicle",
+        "line": 181
+      }
+    ],
+    "navigation": [],
+    "buttons": [
+      {
+        "type": "button",
+        "label": "add",
+        "line": 99
+      },
+      {
+        "type": "button",
+        "label": "delete",
+        "line": 102
+      },
+      {
+        "type": "button",
+        "label": "settings",
+        "line": 105
+      },
+      {
+        "type": "button",
+        "label": "-1",
+        "line": 120
+      },
+      {
+        "type": "button",
+        "label": "+1",
+        "line": 124
+      },
+      {
+        "type": "button",
+        "label": "Sıfırla",
+        "line": 129
+      },
+      {
+        "type": "button",
+        "label": "Archive",
+        "line": 177
+      },
+      {
+        "type": "button",
+        "label": "Chronicle",
+        "line": 181
+      }
+    ],
+    "inputs": [],
+    "hardcodedData": [],
+    "totalInteractive": 8,
+    "requiresRouter": false,
+    "requiresDragDrop": false
+  },
+  {
+    "screenId": "c4057add427c4c2f98d1f3dcf2fa27b4",
+    "screenTitle": "Onay Diyalogu",
+    "deviceType": "DESKTOP",
+    "elements": [
+      {
+        "type": "button",
+        "label": "İptal",
+        "line": 102
+      },
+      {
+        "type": "button",
+        "label": "Evet, Sil",
+        "line": 105
+      }
+    ],
+    "navigation": [],
+    "buttons": [
+      {
+        "type": "button",
+        "label": "İptal",
+        "line": 102
+      },
+      {
+        "type": "button",
+        "label": "Evet, Sil",
+        "line": 105
+      }
+    ],
+    "inputs": [],
+    "hardcodedData": [],
+    "totalInteractive": 2,
+    "requiresRouter": false,
+    "requiresDragDrop": false
+  }
+]
