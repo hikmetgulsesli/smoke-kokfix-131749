@@ -1,0 +1,191 @@
+# 1. Genel Bakış
+
+Sayaç ve Günlük Not, basit ama tamamlanmış bir web uygulamasıdır. Kullanıcı bir sayaç değerini artırabilir, azaltabilir ve sıfırlayabilir; ayrıca her işlemle birlikte günlük not kayıtları oluşturabilir. Üst sağda yer alan üç ikon buton (ekle, geçmişi temizle, ayarlar) tamamen işlevseldir. Uygulama yerel depolama (localStorage) ile kalıcı veri tutar ve Stitch tasarım çıktısına sadık kalır. Arayüz tamamen Türkçe'dir.
+
+Hedef kitle: Günlük takip yapmak isteyen bireysel kullanıcılar, basit sayaç ve not alma ihtiyacı olan herkes.
+
+# 2. Hedefler
+
+1. Kullanıcıya anlık sayaç işlemleri (arttır, azalt, sıfırla) sunmak ve her işlemi kaydetmek.
+2. Günlük not kayıtlarını localStorage'da kalıcı olarak saklamak ve liste halinde göstermek.
+3. Ayarlar paneli üzerinden koyu tema ve kompakt/yoğun görünüm arasında geçiş yapabilmek.
+4. Erişilebilir tasarım sağlamak: klavye navigasyonu, ARIA etiketleri, yeterli kontrast oranı.
+5. Mobil uyumlu olmak: 320 pikselden itibaren düzgün görüntülenmek ve dokunmatik hedefler 44x44 pikselden büyük olmak.
+6. İlk yükleme süresini 2 saniyenin altında tutmak ve küçük bundle boyutuyla hızlı çalışmak.
+
+# 3. Tech Stack Detayı
+
+- **Framework:** React 18 (SPA)
+- **Build:** Vite (esbuild + Rollup)
+- **Styling:** Tailwind CSS (utility-first)
+- **State:** React useState / useReducer
+- **Storage:** localStorage (persisted notes, counter value, settings)
+- **Routing:** Tek sayfa uygulama — routing gerekmez
+- **Icons:** Lucide React (asla emoji kullanılmaz)
+
+# 4. Fonksiyonel Gereksinimler
+
+## 4.1 Sayaç İşlemleri
+- Arttır (+1) butonu: Sayaç değerini 1 artırır, yeni kayıt oluşturur.
+- Azalt (-1) butonu: Sayaç değerini 1 azaltır, yeni kayıt oluşturur.
+- Sıfırla butonu: Sayaç değerini 0 yapar, yeni kayıt oluşturur.
+- Sayaç değeri ve geçmişi localStorage'da saklanır; sayfa yenilendiğinde korunur.
+
+## 4.2 Günlük Not Kayıtları
+- Her sayaç işlemi otomatik olarak bir günlük kayıt oluşturur: "Sayaç arttırıldı: 5", "Sayaç sıfırlandı: 0" vb.
+- Kayıtlar kronolojik sırayla (en yeni üstte) listelenir.
+- Her kayıt zaman damgası içerir (GG/AA/YYYY HH:MM formatında).
+- Geçmiş boşsa "Henüz kayıt yok" mesajı gösterilir.
+
+## 4.3 Üst Sağ İkon Butonları
+- **Ekle (PlusCircle):** Yeni not kaydı manuel olarak oluşturur (ayrı bir giriş modalı/paneli açar).
+- **Geçmişi Temizle (Trash2):** Tüm kayıtları ve sayaç değerini sıfırlar. Onay diyalogu gösterir: "Tüm kayıtlar silinecek. Bu işlem geri alınamaz."
+- **Ayarlar (Settings):** Tema (koyu/açık) ve yoğunluk (kompakt/normal) panelini açar-kapatır.
+
+## 4.4 Ayarlar Paneli
+- Tema seçimi: Açık (Light) / Koyu (Dark)
+- Yoğunluk seçimi: Normal / Kompakt
+- Seçimler anında uygulanır ve localStorage'a kaydedilir.
+- Panel açıkken dışarı tıklama veya Escape ile kapanır.
+
+## 4.5 Veri Kalıcılığı
+- localStorage key: `smoke-kokfix-131749`
+- Saklanan veriler: counterValue (number), notes (array), settings (object)
+- localStorage okunamaz/bozulursa varsayılan değerlerle başla, kullanıcıya sessizce hataya düşme.
+
+# 5. Veri Modeli
+
+```typescript
+interface Note {
+  id: string;           // crypto.randomUUID() veya Date.now() + salt
+  text: string;         // "Sayaç arttırıldı: 5"
+  timestamp: string;    // ISO string
+  valueBefore: number;  // İşlem öncesi değer
+  valueAfter: number;   // İşlem sonrası değer
+}
+
+interface Settings {
+  theme: 'light' | 'dark';
+  density: 'normal' | 'compact';
+}
+
+interface AppState {
+  counterValue: number;
+  notes: Note[];
+  settings: Settings;
+  isSettingsOpen: boolean;
+}
+
+// localStorage schema (JSON.stringify)
+{
+  "counterValue": 0,
+  "notes": [...],
+  "settings": { "theme": "light", "density": "normal" }
+}
+```
+
+# 6. UI/UX Gereksinimleri
+
+## 6.1 Design System Seçimi
+
+- **Aesthetic:** minimal
+- **Renk Paleti:**
+  - Primary: #2563EB (Mavi)
+  - Secondary: #10B981 (Yeşil)
+  - Background (light): #F8FAFC
+  - Surface (light): #FFFFFF
+  - Background (dark): #0F172A
+  - Surface (dark): #1E293B
+  - Text (light): #1E293B
+  - Text (dark): #F1F5F9
+  - Border: #E2E8F0 (light) / #334155 (dark)
+  - Success: #10B981
+  - Error: #EF4444
+  - Warning: #F59E0B
+- **Tipografi:**
+  - Heading: Inter (600/700)
+  - Body: Inter (400/500)
+- **Icon Library:** Lucide React
+
+## 6.2 Spacing & Components
+
+- Spacing scale: 4 / 8 / 12 / 16 / 24 / 32 / 48 px
+- Border radius: 8 px (küçük elementler), 12 px (kartlar/paneller), 9999 px (yuvarlak butonlar)
+- Shadow: 0 1px 3px rgba(0,0,0,0.1) (kartlar), 0 4px 6px rgba(0,0,0,0.1) (modal/panel)
+- Buton pattern: icon-only butonlar 40x40 px, metin butonları padding 8px 16px
+- Kart pattern: beyaz arka plan, 1px border, 8px border-radius, 16px padding
+
+# 7. Non-Functional Requirements
+
+## 7.1 Performans
+- İlk yükleme < 2 saniye (Vite + minimal bundle)
+- İşlem tepki süresi < 50 ms (useState, localStorage write async)
+- localStorage veri boyutu < 1 MB (not sayısı üst limit 500, fazlası en eski silinir)
+
+## 7.2 Erişilebilirlik (WCAG 2.1 AA)
+- Tüm interaktif elementlerde `aria-label` veya görünür metin var.
+- Klavye navigasyonu: Tab ile butonlar arasında dolaşılabilir, Enter/Space ile tetiklenir.
+- Screen reader uyumlu: liste öğeleri `role="listitem"`, butonlar `role="button"`.
+- Kontrast oranı: metin >= 4.5:1, büyük metin >= 3:1.
+- Focus state: tüm butonlarda ve bağlantılarda görünür outline veya ring (Tailwind `focus:ring-2 focus:ring-primary`).
+- Touch hedefleri: tüm ikon butonlar >= 44x44 px.
+
+## 7.3 Tarayıcı Desteği
+- Chrome 90+, Firefox 88+, Safari 14+, Edge 90+
+- iOS Safari 14+, Android Chrome 90+
+- Responsive: 320 px → 1920 px+
+
+# 8. Proje Yapısı
+
+```
+src/
+├── components/
+│   ├── CounterDisplay.tsx
+│   ├── CounterControls.tsx
+│   ├── NoteList.tsx
+│   ├── NoteItem.tsx
+│   ├── TopBar.tsx
+│   ├── SettingsPanel.tsx
+│   └── EmptyState.tsx
+├── hooks/
+│   └── useLocalStorage.ts
+├── types/
+│   └── index.ts
+├── utils/
+│   └── storage.ts
+├── App.tsx
+└── main.tsx
+```
+
+# 9. Window State (testing/dogfood)
+
+```javascript
+window.app = {
+  state: 'ready',
+  counterValue: 0,
+  notesCount: 0,
+  theme: 'light',
+  density: 'normal',
+  settingsOpen: false
+};
+```
+
+# 10. Ekranlar
+
+| # | Ekran Adı | Tür | Açıklama |
+|---|-----------|-----|----------|
+| 1 | Ana Sayfa | dashboard | Sayaç gösterimi, kontrol butonları, günlük not listesi, üst sağ ikon bar |
+| 2 | Ayarlar Paneli | modal | Tema ve yoğunluk geçişleri; üst sağdaki dişli ikonuyla açılır-kapanır |
+| 3 | Boş Geçmiş | empty-state | Not listesi boşken gösterilen "Henüz kayıt yok" durumu |
+| 4 | Onay Diyalogu | modal | Geçmişi temizle butonuna basıldığında onay isteme ekranı |
+
+Generate a SEPARATE screen design for EVERY page, view, modal, dialog, tab panel, and settings screen described in this PRD. Do NOT skip ANY screen — even if it seems minor.
+
+MANDATORY SCREENS:
+- If the PRD mentions "settings" or "ayarlar" → generate a Settings screen
+- If the PRD mentions tabs or bottom navigation → generate EACH tab view as a separate screen
+- If the PRD mentions modals (statistics, help, share, confirmation) → generate each as a separate screen
+- If the PRD mentions error states, empty states, loading states → generate those too
+- Generate at least as many screens as there are distinct views/pages/modals in the PRD
+
+All visible text must be in Turkish. Use a dark, modern theme.

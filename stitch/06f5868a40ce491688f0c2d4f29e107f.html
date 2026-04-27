@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Archive - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary": "#003824",
+                      "secondary-fixed": "#6ffbbe",
+                      "on-secondary-container": "#00311f",
+                      "surface-container-highest": "#2d3449",
+                      "on-tertiary-fixed": "#360f00",
+                      "surface-tint": "#b4c5ff",
+                      "error-container": "#93000a",
+                      "on-tertiary-container": "#ffede6",
+                      "surface-container-lowest": "#060e20",
+                      "primary-fixed": "#dbe1ff",
+                      "secondary-container": "#00a572",
+                      "inverse-on-surface": "#283044",
+                      "inverse-surface": "#dae2fd",
+                      "on-error": "#690005",
+                      "on-surface": "#dae2fd",
+                      "outline-variant": "#434655",
+                      "inverse-primary": "#0053db",
+                      "surface-variant": "#2d3449",
+                      "on-primary": "#002a78",
+                      "surface-container-high": "#222a3d",
+                      "on-primary-container": "#eeefff",
+                      "tertiary-fixed": "#ffdbcd",
+                      "secondary-fixed-dim": "#4edea3",
+                      "on-primary-fixed": "#00174b",
+                      "on-background": "#dae2fd",
+                      "secondary": "#4edea3",
+                      "primary": "#b4c5ff",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "background": "#0b1326",
+                      "primary-container": "#2563eb",
+                      "surface-container-low": "#131b2e",
+                      "surface-dim": "#0b1326",
+                      "surface": "#0b1326",
+                      "on-tertiary": "#581e00",
+                      "error": "#ffb4ab",
+                      "outline": "#8d90a0",
+                      "on-secondary-fixed": "#002113",
+                      "tertiary": "#ffb596",
+                      "tertiary-fixed-dim": "#ffb596",
+                      "tertiary-container": "#bc4800",
+                      "on-secondary-fixed-variant": "#005236",
+                      "surface-container": "#171f33",
+                      "on-surface-variant": "#c3c6d7",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "on-tertiary-fixed-variant": "#7d2d00",
+                      "surface-bright": "#31394d",
+                      "on-error-container": "#ffdad6"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {},
+              "fontFamily": {
+                      "headline": [
+                              "Inter"
+                      ],
+                      "display": [
+                              "Inter"
+                      ],
+                      "body": [
+                              "Inter"
+                      ],
+                      "label": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {}
+      },
+          },
+        }
+      </script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col pt-16 pb-safe mb-24 md:mb-0">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-slate-950/70 backdrop-blur-lg flex justify-between items-center px-6 h-16 max-w-none text-blue-500 shadow-none">
+<div class="text-lg font-bold tracking-tighter text-slate-50 font-sans antialiased">
+            The Archive
+        </div>
+<div class="flex items-center gap-4 text-slate-400">
+<button class="hover:bg-slate-800/50 transition-colors p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">add</span>
+</button>
+<button class="hover:bg-slate-800/50 transition-colors p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">delete</span>
+</button>
+<button class="hover:bg-slate-800/50 transition-colors p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow container mx-auto px-6 py-8 flex flex-col gap-12 max-w-4xl">
+<!-- Counter Section -->
+<section class="flex flex-col items-center justify-center py-12 gap-8">
+<div class="flex items-start gap-4">
+<div class="text-[120px] font-display font-semibold tracking-[-0.04em] text-on-surface leading-none">
+                    42
+                </div>
+</div>
+<div class="flex flex-row gap-4 items-center justify-center">
+<button class="bg-surface-container-highest text-on-surface hover:bg-primary-container hover:text-on-primary-container transition-colors px-8 py-4 rounded-full text-xl font-medium flex items-center gap-2 shadow-[0_8px_32px_rgba(180,197,255,0.08)]">
+<span class="material-symbols-outlined">remove</span>
+                    -1
+                </button>
+<button class="bg-primary-container text-on-primary-container hover:bg-primary transition-colors px-8 py-4 rounded-full text-xl font-medium flex items-center gap-2 shadow-[0_8px_32px_rgba(37,99,235,0.2)]">
+<span class="material-symbols-outlined">add</span>
+                    +1
+                </button>
+</div>
+<button class="text-primary hover:text-primary-fixed transition-colors px-6 py-2 rounded-full text-sm font-medium tracking-wide">
+                Sıfırla
+            </button>
+</section>
+<!-- Daily Notes Section -->
+<section class="flex flex-col gap-6">
+<h2 class="text-xl font-headline font-semibold text-on-surface-variant tracking-tight pl-2 border-l-4 border-primary-container">
+                Günlük Kayıtlar
+            </h2>
+<div class="flex flex-col gap-4">
+<!-- Log Entry 1 -->
+<div class="bg-surface-container rounded-xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex flex-col gap-1">
+<span class="text-base font-body text-on-surface font-medium">Sayaç arttırıldı: 42</span>
+<span class="text-sm font-label text-primary-fixed-dim">Manuel Güncelleme</span>
+</div>
+<div class="text-sm font-label text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+                        12/05/2024 14:30
+                    </div>
+</div>
+<!-- Log Entry 2 -->
+<div class="bg-surface-container rounded-xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex flex-col gap-1">
+<span class="text-base font-body text-on-surface font-medium">Sayaç arttırıldı: 41</span>
+<span class="text-sm font-label text-primary-fixed-dim">Manuel Güncelleme</span>
+</div>
+<div class="text-sm font-label text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+                        12/05/2024 10:15
+                    </div>
+</div>
+<!-- Log Entry 3 -->
+<div class="bg-surface-container rounded-xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex flex-col gap-1">
+<span class="text-base font-body text-on-surface font-medium">Sayaç sıfırlandı: 0</span>
+<span class="text-sm font-label text-error">Sistem Eylemi</span>
+</div>
+<div class="text-sm font-label text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+                        11/05/2024 23:59
+                    </div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-8 py-4 pb-safe z-50 bg-slate-950/70 backdrop-blur-xl rounded-t-3xl shadow-[0_-4px_24px_rgba(37,99,235,0.08)]">
+<button class="flex flex-col items-center justify-center bg-blue-600/10 text-blue-400 rounded-full px-5 py-2 scale-95 duration-200">
+<span class="material-symbols-outlined mb-1">token</span>
+<span class="text-[11px] font-medium tracking-wide uppercase">Archive</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-500 px-5 py-2 hover:text-slate-200 transition-all">
+<span class="material-symbols-outlined mb-1">edit_note</span>
+<span class="text-[11px] font-medium tracking-wide uppercase">Chronicle</span>
+</button>
+</nav>
+</body></html>

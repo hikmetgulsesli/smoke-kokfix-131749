@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Archive - Onay</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary": "#003824",
+                    "secondary-fixed": "#6ffbbe",
+                    "on-secondary-container": "#00311f",
+                    "surface-container-highest": "#2d3449",
+                    "on-tertiary-fixed": "#360f00",
+                    "surface-tint": "#b4c5ff",
+                    "error-container": "#93000a",
+                    "on-tertiary-container": "#ffede6",
+                    "surface-container-lowest": "#060e20",
+                    "primary-fixed": "#dbe1ff",
+                    "secondary-container": "#00a572",
+                    "inverse-on-surface": "#283044",
+                    "inverse-surface": "#dae2fd",
+                    "on-error": "#690005",
+                    "on-surface": "#dae2fd",
+                    "outline-variant": "#434655",
+                    "inverse-primary": "#0053db",
+                    "surface-variant": "#2d3449",
+                    "on-primary": "#002a78",
+                    "surface-container-high": "#222a3d",
+                    "on-primary-container": "#eeefff",
+                    "tertiary-fixed": "#ffdbcd",
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-primary-fixed": "#00174b",
+                    "on-background": "#dae2fd",
+                    "secondary": "#4edea3",
+                    "primary": "#b4c5ff",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "background": "#0b1326",
+                    "primary-container": "#2563eb",
+                    "surface-container-low": "#131b2e",
+                    "surface-dim": "#0b1326",
+                    "surface": "#0b1326",
+                    "on-tertiary": "#581e00",
+                    "error": "#ffb4ab",
+                    "outline": "#8d90a0",
+                    "on-secondary-fixed": "#002113",
+                    "tertiary": "#ffb596",
+                    "tertiary-fixed-dim": "#ffb596",
+                    "tertiary-container": "#bc4800",
+                    "on-secondary-fixed-variant": "#005236",
+                    "surface-container": "#171f33",
+                    "on-surface-variant": "#c3c6d7",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "on-tertiary-fixed-variant": "#7d2d00",
+                    "surface-bright": "#31394d",
+                    "on-error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Inter", "sans-serif"],
+                    "display": ["Inter", "sans-serif"],
+                    "body": ["Inter", "sans-serif"],
+                    "label": ["Inter", "sans-serif"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface h-screen flex items-center justify-center p-4">
+<!-- Modal Backdrop / Scrim -->
+<div class="fixed inset-0 bg-surface-lowest/80 backdrop-blur-sm z-40 flex items-center justify-center p-4">
+<!-- Confirmation Modal -->
+<div class="bg-surface-container-highest rounded-xl p-6 w-full max-w-sm shadow-[0_8px_32px_rgba(37,99,235,0.08)] ring-1 ring-outline-variant/15 flex flex-col gap-6 relative z-50">
+<!-- Header & Content -->
+<div class="flex flex-col gap-3">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+<h2 class="font-headline text-lg font-semibold text-on-surface tracking-tight">Geçmişi Temizle?</h2>
+</div>
+<p class="font-body text-md text-on-surface-variant leading-[1.6]">
+                    Tüm kayıtlar silinecek. Bu işlem geri alınamaz.
+                </p>
+</div>
+<!-- Actions -->
+<div class="flex items-center justify-end gap-3 mt-2">
+<button class="px-5 py-2.5 rounded-full font-label text-sm font-medium text-primary hover:bg-surface-bright transition-colors" type="button">
+                    İptal
+                </button>
+<button class="px-5 py-2.5 rounded-full font-label text-sm font-medium bg-error-container text-on-error-container hover:opacity-90 transition-opacity" type="button">
+                    Evet, Sil
+                </button>
+</div>
+</div>
+</div>
+</body></html>
